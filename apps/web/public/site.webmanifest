@@ -1,6 +1,6 @@
 {
-  "name": "me2Write",
-  "short_name": "me2Write",
+  "name": "AI Writing - Daily Lexis",
+  "short_name": "AI Writing",
   "icons": [
     {"src": "/me2write-favicon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "/me2write-favicon-512.png", "sizes": "512x512", "type": "image/png"}

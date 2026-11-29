@@ -14,7 +14,7 @@ export function AuthDialog({ locale, onClose, onSignIn }: { locale: Locale; onCl
   return <div className="auth-dialog-backdrop" role="presentation" onMouseDown={onClose}>
     <section className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-dialog-title" onMouseDown={(event) => event.stopPropagation()}>
       <button ref={closeRef} className="auth-dialog-close" type="button" aria-label={copy.close} onClick={onClose}>×</button>
-      <p className="eyebrow">me2write</p>
+      <p className="eyebrow">AI Writing - Daily Lexis</p>
       <h2 id="auth-dialog-title">{copy.title}</h2>
       <p>{copy.description}</p>
       <div className="auth-dialog-actions">

@@ -1,8 +1,8 @@
-# me2write — Development Specification
+# AI Writing - Daily Lexis — Development Specification
 
 ## 0. Purpose of this document
 
-This document is the implementation specification for Codex to build **me2write**, a standalone English Writing Checker.
+This document is the implementation specification for Codex to build **AI Writing - Daily Lexis**, a standalone English Writing Checker.
 
 The primary goal is to build a simple, inexpensive, maintainable MVP that evaluates English writing according to CEFR levels A1–C2, provides useful learning feedback, and tracks LLM usage.
 
@@ -16,7 +16,7 @@ Testing should be pragmatic and minimal. Do not spend substantial implementation
 
 # 1. Product overview
 
-Build a standalone web application named **me2write** for checking and evaluating English writing ability according to CEFR:
+Build a standalone web application named **AI Writing - Daily Lexis** for checking and evaluating English writing ability according to CEFR:
 
 - A1
 - A2
@@ -40,9 +40,9 @@ The product should help users improve their English writing, not merely classify
 
 ---
 
-# 2. Relationship with me2talk
+# 2. Relationship with Talk Room
 
-me2write and `me2talk.com` are separate products.
+AI Writing - Daily Lexis and `talkroom.dailylexis.com` are separate products.
 
 They must remain independent applications.
 
@@ -62,15 +62,15 @@ The applications should communicate only through normal frontend hyperlinks/back
 
 Examples:
 
-From me2talk:
+From Talk Room:
 
-> Improve your English writing → me2write
+> Improve your English writing → AI Writing - Daily Lexis
 
-From me2write:
+From AI Writing - Daily Lexis:
 
-> Practice your English speaking → me2talk
+> Practice your English speaking → Talk Room
 
-Do not create direct application API coupling between me2talk and me2write.
+Do not create direct application API coupling between Talk Room and AI Writing - Daily Lexis.
 
 Do not create a shared microservice merely to connect the two products.
 
@@ -80,17 +80,17 @@ Do not create a shared microservice merely to connect the two products.
 
 ## 3.1 Independent authentication
 
-me2write must use its **own authentication system**.
+AI Writing - Daily Lexis must use its **own authentication system**.
 
-Do not share the me2talk user/authentication tables.
+Do not share the Talk Room user/authentication tables.
 
 Use **Google OAuth 2.0 / OpenID Connect** as the initial login mechanism.
 
-Use a separate Google OAuth client for me2write.
+Use a separate Google OAuth client for AI Writing - Daily Lexis.
 
 The same person may naturally use the same Google account on both products, but the two applications must treat their authentication/session state independently.
 
-Do not implement centralized SSO between me2talk and me2write in the MVP.
+Do not implement centralized SSO between Talk Room and AI Writing - Daily Lexis in the MVP.
 
 ## 3.2 User identity
 
@@ -362,7 +362,7 @@ Primary flow:
 ```text
 User
  ↓
-Open me2write
+Open AI Writing - Daily Lexis
  ↓
 Login with Google if required
  ↓
@@ -723,7 +723,7 @@ Do not split a normal essay evaluation into multiple AI calls unless quality cle
 
 # 18. Usage tracking
 
-me2write must track its LLM usage independently from me2talk.
+AI Writing - Daily Lexis must track its LLM usage independently from me2talk.
 
 Store at minimum:
 
@@ -787,8 +787,8 @@ Strict rules:
 
 - Never automatically enable a paid LLM fallback.
 - Never rotate across Cloudflare accounts to extend free quota.
-- Never use me2talk's Workers AI allocation as a fallback for me2write.
-- Never use me2write's Workers AI allocation as a fallback for me2talk.
+- Never use Talk Room's Workers AI allocation as a fallback for AI Writing - Daily Lexis.
+- Never use AI Writing - Daily Lexis's Workers AI allocation as a fallback for me2talk.
 - Do not create multi-account quota rotation logic.
 - Do not silently continue with a paid provider after a quota failure.
 
@@ -802,7 +802,7 @@ Provider fallback may only be added later when explicitly configured by the admi
 
 Use Neon PostgreSQL.
 
-me2write should have its own application tables and authentication/user data.
+AI Writing - Daily Lexis should have its own application tables and authentication/user data.
 
 Suggested entities:
 
@@ -1257,9 +1257,9 @@ Do not overbuild beyond this scope.
 
 Do not implement these unless required to support the MVP:
 
-- centralized SSO with me2talk,
-- shared me2talk authentication,
-- shared me2talk application database,
+- centralized SSO with Talk Room,
+- shared Talk Room authentication,
+- shared Talk Room application database,
 - complex subscription/payment plans,
 - multi-provider automatic fallback,
 - paid-provider automatic fallback,
@@ -1488,7 +1488,7 @@ Use a simple, explicit MVP admin strategy.
 Possible implementation:
 
 - configured admin user IDs/emails in server-side environment/config, or
-- an explicit role column in the me2write user table.
+- an explicit role column in the AI Writing - Daily Lexis user table.
 
 Choose the simplest secure implementation.
 
@@ -1579,7 +1579,7 @@ Build the MVP described in this specification as production-conscious applicatio
 
 The most important architectural constraints are:
 
-1. **me2write is independent from me2talk.**
+1. **AI Writing - Daily Lexis is independent from me2talk.**
 2. **Google OAuth authentication is independent.**
 3. **Cloudflare Workers is the MVP backend runtime.**
 4. **Cloudflare Workers AI is the initial LLM provider.**
@@ -1640,7 +1640,7 @@ Deployment credentials and external resources (Google OAuth client, Neon databas
 
 ### 2026-08-15 — Ecosystem typography and layout alignment
 
-- Kept the existing product colors and background while aligning the frontend with the me2talk visual system's Inter-first typography, 36–48px page headings, 18–24px section headings, 14–16px body text, readable metadata sizing, centered max-width containers, responsive page padding, moderate control/card radii, and consistent touch-target sizing.
+- Kept the existing product colors and background while aligning the frontend with the Talk Room visual system's Inter-first typography, 36–48px page headings, 18–24px section headings, 14–16px body text, readable metadata sizing, centered max-width containers, responsive page padding, moderate control/card radii, and consistent touch-target sizing.
 - Applied the layout scale across the public pages, checker, practice and exam workspaces, result views, navigation, footer, and admin/data views without changing application behavior.
 - Centered all secondary-page containers, including Privacy and 404, and widened long-form information content while keeping readable line lengths.
 - Allowed unauthenticated users to click evaluation actions and receive a localized sign-in dialog; preserve the active feature, mode, target level, and draft in session storage through Google OAuth, then restore the workspace after authentication.
@@ -1710,3 +1710,10 @@ Deployment credentials and external resources (Google OAuth client, Neon databas
 - Added regression coverage for admin authorization, self-block prevention, bounded suspension, blocked evaluation enforcement, reporting configuration, and initial-schema audit integrity.
 
 Future changes must add a new dated entry instead of rewriting this history.
+
+
+### 2026-11-29 ? AI Writing - Daily Lexis branding
+
+- Updated the public product name across all four interface languages, page titles, SEO metadata, structured data, sign-in copy, and the web app manifest. The header displays AI Writing with the Daily Lexis tagline.
+- Updated desktop/mobile navigation and footer ecosystem links to Talk Room (https://talkroom.dailylexis.com/) and Daily Lexis (https://dailylexis.com/).
+- Updated contact and privacy support links to support.dailylexis@gmail.com. Existing authentication/storage keys, package names, deployment identifiers, and favicon asset paths remain compatible.

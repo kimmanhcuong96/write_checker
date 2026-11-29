@@ -25,15 +25,15 @@ export function Header({ user, locale, onLocaleChange, onLogout, onSignIn, onNav
 
   return <header className="site-header" ref={headerRef}>
     <div className="brand-group">
-      <a className="brand" href="/" onClick={navigate("/")} aria-label={copy.homeLabel}><span className="brand-mark">M2</span><span><b>me2write</b><small>{copy.brandTagline}</small></span></a>
-      <a className="ecosystem-button ecosystem-desktop-only" href="https://me2talk.com/" target="_blank" rel="noopener noreferrer" title={t("speaking")}>Me2Talk ↗</a>
-      <a className="ecosystem-button ecosystem-button-listen ecosystem-desktop-only" href="https://me2listen.com/" target="_blank" rel="noopener noreferrer">Me2Listen ↗</a>
+      <a className="brand" href="/" onClick={navigate("/")} aria-label={copy.homeLabel}><span className="brand-mark">M2</span><span><b>AI Writing</b><small>{copy.brandTagline}</small></span></a>
+      <a className="ecosystem-button ecosystem-desktop-only" href="https://talkroom.dailylexis.com/" target="_blank" rel="noopener noreferrer" title={t("speaking")}>Talk Room ↗</a>
+      <a className="ecosystem-button ecosystem-button-listen ecosystem-desktop-only" href="https://dailylexis.com/" target="_blank" rel="noopener noreferrer">Daily Lexis ↗</a>
     </div>
     <div className="header-right">
       <nav id="site-nav" className={`site-nav${menuOpen ? " open" : ""}`} aria-label={copy.primaryLabel}>
         <div className="ecosystem-mobile-only">
-          <a className="ecosystem-button" href="https://me2talk.com/" target="_blank" rel="noopener noreferrer" title={t("speaking")} onClick={() => setMenuOpen(false)}>Me2Talk ↗</a>
-          <a className="ecosystem-button ecosystem-button-listen" href="https://me2listen.com/" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Me2Listen ↗</a>
+          <a className="ecosystem-button" href="https://talkroom.dailylexis.com/" target="_blank" rel="noopener noreferrer" title={t("speaking")} onClick={() => setMenuOpen(false)}>Talk Room ↗</a>
+          <a className="ecosystem-button ecosystem-button-listen" href="https://dailylexis.com/" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Daily Lexis ↗</a>
         </div>
         <div className="primary-links"><a className="nav-link" href="/about" onClick={navigate("/about")}>{copy.about}</a><a className="nav-link" href="/contact" onClick={navigate("/contact")}>{copy.contact}</a></div>
         <LanguageSelect locale={locale} onChange={onLocaleChange}/>

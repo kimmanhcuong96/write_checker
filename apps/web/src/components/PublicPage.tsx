@@ -1,7 +1,7 @@
 import { getContent } from "../content-i18n";
 import type { Locale } from "../types";
 
-const CONTACT_EMAIL = "me2talk.support@gmail.com";
+const CONTACT_EMAIL = "support.dailylexis@gmail.com";
 type PublicPath = "/about" | "/contact" | "/privacy";
 
 export function PublicPage({ path, locale, onNavigate }: { path: PublicPath; locale: Locale; onNavigate: (path: string) => void }) {

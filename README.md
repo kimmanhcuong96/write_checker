@@ -1,10 +1,10 @@
-# me2write
+# AI Writing - Daily Lexis
 
-me2write is a standalone, multilingual English writing coach. It can estimate the writer's current CEFR level or verify a selected A1–C2 target, score seven writing dimensions, and return actionable sentence and vocabulary alternatives. The interface and AI explanations support English, Vietnamese, Simplified Chinese, and Japanese.
+AI Writing - Daily Lexis is a standalone, multilingual English writing coach. It can estimate the writer's current CEFR level or verify a selected A1–C2 target, score seven writing dimensions, and return actionable sentence and vocabulary alternatives. The interface and AI explanations support English, Vietnamese, Simplified Chinese, and Japanese.
 
-The MVP is deliberately independent from me2talk: separate authentication, database tables, deployment, Workers AI usage, and configuration. The products only link to one another in the UI.
+The MVP is deliberately independent from Talk Room: separate authentication, database tables, deployment, Workers AI usage, and configuration. The products only link to one another in the UI.
 
-`me2write` is implemented and deployed independently from `me2talk`; there is no shared database, auth session, API, LLM quota, or Cloudflare binding.
+`AI Writing - Daily Lexis` is implemented and deployed independently from `Talk Room`; there is no shared database, auth session, API, LLM quota, or Cloudflare binding.
 
 ## Architecture
 
@@ -80,7 +80,7 @@ Workers AI is called through Cloudflare's REST API during local development and 
 | Variable | Secret | Required | Purpose |
 |---|---:|---:|---|
 | `DATABASE_URL` | yes | yes | Dedicated Neon PostgreSQL connection string |
-| `GOOGLE_CLIENT_ID` | no | yes | Dedicated me2write OAuth client ID |
+| `GOOGLE_CLIENT_ID` | no | yes | Dedicated AI Writing - Daily Lexis OAuth client ID |
 | `GOOGLE_CLIENT_SECRET` | yes | yes | OAuth client secret |
 | `SESSION_SECRET` | yes | yes | At least 32 characters; signs short-lived OAuth state |
 | `AI_ACCOUNT_ID` | yes | yes | Account ID of Cloudflare account B that owns Workers AI usage |
@@ -101,7 +101,7 @@ If `LLM_MAX_TOKENS` is absent, no arbitrary application quota is created. Provid
 
 ## Google OAuth
 
-Create a dedicated Google OAuth 2.0 **Web application** client for me2write. Configure:
+Create a dedicated Google OAuth 2.0 **Web application** client for AI Writing - Daily Lexis. Configure:
 
 - local redirect URI: `http://localhost:8787/auth/google/callback`
 - current production redirect URI: `https://me2write-api-production.kimmanhcuong96.workers.dev/auth/google/callback`
@@ -113,7 +113,7 @@ The flow uses authorization code + PKCE, signed/expiring state, an `HttpOnly` co
 
 ## Neon
 
-Create a separate Neon project/database or, at minimum, a dedicated database/schema and credentials for me2write. The API uses parameterized PostgreSQL queries through `@neondatabase/serverless`. Tables are `users`, `sessions`, `practice_sessions`, `writing_evaluations`, `llm_usage`, and `admin_user_actions`. Apply all numbered migrations before deploying the practice endpoints. New features must use a new numbered SQL migration; do not modify an already-released migration.
+Create a separate Neon project/database or, at minimum, a dedicated database/schema and credentials for AI Writing - Daily Lexis. The API uses parameterized PostgreSQL queries through `@neondatabase/serverless`. Tables are `users`, `sessions`, `practice_sessions`, `writing_evaluations`, `llm_usage`, and `admin_user_actions`. Apply all numbered migrations before deploying the practice endpoints. New features must use a new numbered SQL migration; do not modify an already-released migration.
 
 The evaluation claim is atomic and `request_id` is unique. A browser retry can return the already-completed result without paying for another inference. Processing and failed duplicate requests return controlled conflicts. The schema also records evaluation mode, requested target level, feedback language, per-user suspension state, and an append-only admin action trail.
 
@@ -266,6 +266,6 @@ Logs never include cookies, authorization headers, session/API tokens, database 
 - Google is the only identity provider.
 - Evaluation is synchronous; there are no queues, progress percentages, or background jobs.
 - Quota enforcement uses recorded total tokens and may allow one in-flight request beyond the ceiling under concurrency; provider quota remains the hard stop.
-- No writing history/progress UI, subscriptions, provider fallback, classroom features, or shared me2talk SSO.
+- No writing history/progress UI, subscriptions, provider fallback, classroom features, or shared Talk Room SSO.
 - Admin authorization is a server-side email allowlist rather than full RBAC.
 - The admin user table supports server-side pagination and search but not CSV export.
